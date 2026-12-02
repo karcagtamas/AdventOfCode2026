@@ -15,7 +15,7 @@ fun main() {
 
     fun part1(pattern: String): Int {
         var total = 0
-        var current = 'r'
+        var current = pattern.first()
         for (p in pattern) {
             val distance = distance(current, p)
 
@@ -27,16 +27,16 @@ fun main() {
     }
 
     fun part2(pattern: String): Int {
-        var items = pattern.mapIndexed { index, ch -> index to ch }.toMap()
-        var current = 'r'
+        val items = pattern.toMutableList()
+        var current = pattern.first()
         var newPattern = ""
 
-        for (i in pattern.indices) {
-            val best = items.toSortedMap().maxBy { distance(current, it.value) }
-            items = items - best.key
+        repeat(pattern.indices.count()) {
+            val best = items.maxBy { distance(current, it) }
+            items.remove(best)
 
-            current = best.value
-            newPattern += best.value
+            current = best
+            newPattern += best
         }
 
         return part1(newPattern)
