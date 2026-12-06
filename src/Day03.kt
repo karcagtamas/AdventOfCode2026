@@ -60,7 +60,7 @@ fun main() {
 
     fun part2(grid: List<String>): Int = countOfAllSquares(grid, true)
 
-    val testInput = readInput("Day03_test2")
+    val testInput = readInput("Day03_test")
     part1(testInput).println()
     part2(testInput).println()
 
