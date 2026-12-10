@@ -1,12 +1,11 @@
-import jdk.internal.org.jline.keymap.KeyMap.key
 import kotlin.math.abs
 import kotlin.math.round
 
-data class Point(val x: Int, val y: Int) {
+private data class Point(val x: Int, val y: Int) {
     override fun toString() = "$x,$y"
 }
 
-sealed class Instruction(open val key: String) {
+private sealed class Instruction(open val key: String) {
 
     data class Position(override val key: String, val x: Int, val y: Int) : Instruction(key)
 

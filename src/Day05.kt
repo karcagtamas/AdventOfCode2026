@@ -1,5 +1,3 @@
-import Command
-
 private sealed class Command {
     data class Append(val n: Int) : Command()
 
